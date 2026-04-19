@@ -44,3 +44,29 @@ Var olmayan bir kullanıcıyla doğrulama yapmayı test etme.
 Yanlış şifreyle doğrulama yapmayı test etme.
 Kullanıcı listesinin doğru şekilde görüntülenmesini test etme.
 """
+#1
+def test_existing_name_login():
+    """Var olan bir kullanıcı adıyla kullanıcı eklemeye çalışmayı test etme."""
+    add_user('tester','tester@example.com', 'password123')
+    response = add_user('tester','tester2@example.com', 'password1234')
+    assert not response,"Aynı kullanıcı adına sahip kullanıcı eklenemez"
+#4
+def test_false_pass():
+    """Yanlış şifreyle doğrulama yapmayı test etme."""
+    add_user('tester23','tester23@example.com', 'password2303')
+    response = authenticate_user('tester23','12345')
+    assert not response,"Yanlış şifre ile doğrulama yapılamaz."
+#2
+def test_authenticate():
+    """Başarılı kullanıcı doğrulamasını test etme."""
+    add_user('tester23','tester23@example.com', 'password2303')
+    response = authenticate_user('tester23','password2303')
+    assert response,"Doğrulama başarılı :)"
+
+
+
+
+
+
+
+
